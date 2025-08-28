@@ -75,7 +75,8 @@ jiskey: $loc_jiskey ($country_jiskey)
 media-proxy: $loc_media_proxy ($country_media_proxy)
 fdma: $loc_fdma ($country_fdma)
 jj1guj's homepage: $loc_jj1guj ($country_jj1guj)
-dekunobou: $loc_dekunobou ($country_dekunobou)"
+dekunobou: $loc_dekunobou ($country_dekunobou)
+source: https://github.com/jj1guj/jiskey_cf_edge_check"
 
 misskey_server_url=$(jq -r '.misskey_server_url' "$config_path")
 misskey_api_key=$(jq -r '.misskey_api_key' "$config_path")
