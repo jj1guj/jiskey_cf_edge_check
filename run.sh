@@ -29,11 +29,20 @@ get_cf_loc() {
 get_country_from_airport() {
     airport_code=$1
     
-    # キャッシュされたデータから国コードを取得
+    # キャッシュされたデータから国コードを取得（large_airportを優先）
     country_code=$(grep -i ",$airport_code," "$AIRPORT_DATA_FILE" | \
+                  grep "large_airport" | \
                   head -1 | \
                   cut -d, -f6 | \
                   tr -d '"')
+    
+    # large_airportが見つからない場合は、他のタイプも検索
+    if [ -z "$country_code" ] || [ "$country_code" = "" ]; then
+        country_code=$(grep -i ",$airport_code," "$AIRPORT_DATA_FILE" | \
+                      head -1 | \
+                      cut -d, -f6 | \
+                      tr -d '"')
+    fi
     
     # 国コードから国名を取得（キャッシュされたデータを使用）
     if [ -n "$country_code" ] && [ "$country_code" != "" ]; then
