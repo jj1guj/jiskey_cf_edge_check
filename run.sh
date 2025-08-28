@@ -70,15 +70,20 @@ country_fdma=$(get_country_from_airport $loc_fdma)
 country_jj1guj=$(get_country_from_airport $loc_jj1guj)
 country_dekunobou=$(get_country_from_airport $loc_dekunobou)
 
-text="Cloudflare Edge Locations:\n
-jiskey location: $loc_jiskey ($country_jiskey)\n
-media-proxy location: $loc_media_proxy ($country_media_proxy)\n
-fdma location: $loc_fdma ($country_fdma)\n
-jj1guj's Homepage location: $loc_jj1guj ($country_jj1guj)\n
-dekunobou location: $loc_dekunobou ($country_dekunobou)\n
-"
+text="Cloudflare Edge Locations:
+jiskey: $loc_jiskey ($country_jiskey)
+media-proxy: $loc_media_proxy ($country_media_proxy)
+fdma: $loc_fdma ($country_fdma)
+jj1guj's homepage: $loc_jj1guj ($country_jj1guj)
+dekunobou: $loc_dekunobou ($country_dekunobou)"
 
 misskey_server_url=$(jq -r '.misskey_server_url' "$config_path")
 misskey_api_key=$(jq -r '.misskey_api_key' "$config_path")
 
-curl -XPOST -H 'Content-Type:application/json' -d "{\"i\":\"$misskey_api_key\",\"text\":\"${text}\"}" $misskey_server_url/api/notes/create
+# jqを使用してJSONを安全に構築
+json_payload=$(jq -n \
+  --arg api_key "$misskey_api_key" \
+  --arg text "$text" \
+  '{i: $api_key, text: $text}')
+
+curl -XPOST -H 'Content-Type:application/json' -d "$json_payload" "$misskey_server_url/api/notes/create"
